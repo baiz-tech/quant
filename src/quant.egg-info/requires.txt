@@ -1,0 +1,15 @@
+torch>=2.10
+torchvision
+timm>=1.0.22
+transformers<6,>=5.2
+loguru
+safetensors
+numpy
+einops
+ninja
+scipy
+
+[test]
+pytest
+pytest-cov
+ruff

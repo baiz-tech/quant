@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.10","torchvision","timm>=1.0.22","transformers>=5.2,<6","loguru","safetensors","numpy","einops","ninja","scipy"]
+
+[project.optional-dependencies]
+test = ["pytest","pytest-cov","ruff"]
+
+[project.scripts]
+quant = "quant.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["quant*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+quant = ["assets/*","kernels/**/*","**/LICENSE*"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
